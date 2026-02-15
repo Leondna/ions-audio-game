@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ion Match (Audio + Name)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="panel prompt">
+        <h1>Ion Match (Audio Only)</h1>
+        <div class="nameBox">
+          <div class="ionName" id="ionName">Listen and choose the correct ion symbol</div>
+          <button id="playBtn" disabled title="Play ion audio (Space)"><span class="kbd">Space</span> Play audio</button>
+          <button class="primary" id="startBtn" title="Start a new game (Enter)"><span class="kbd">Enter</span> Start</button>
+          <button class="danger" id="resetBtn" title="Reset score + reshuffle cards" disabled>Reset</button>
+        </div>
+
+        <div class="meta">
+          <div class="pill">Round: <span class="value" id="roundTxt">0</span>/<span class="value" id="totalTxt">0</span></div>
+          <div class="pill">Timer bonus: <span class="value">+1</span> if correct within <span class="value" id="bonusSecTxt">5</span>s after audio starts</div>
+          <div class="pill">Correct: <span class="value">+2</span> • Wrong: <span class="value">−1</span></div>
+          <div class="pill">Correct cards disappear</div>
+        </div>
+
+        <div class="barWrap" aria-label="Timer">
+          <div class="bar" id="timerBar"></div>
+        </div>
+        <div class="log" id="log"></div>
+        <div class="small">
+          Controls: <span class="kbd">Enter</span> start • <span class="kbd">Space</span> play audio (starts timer) • click the correct symbol.
+          <br/>All symbols are visible from the start; correct choices disappear as you go.
+        </div>
+      </div>
+
+      <div class="panel stats">
+        <h1>Score</h1>
+        <div class="row" style="margin-top:6px;">
+          <div style="color:var(--muted); font-weight:900;">Points</div>
+          <div style="font-size:28px; font-weight:1000;" id="scoreTxt">0</div>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <div class="pill">Correct: <span class="value" id="correctTxt">0</span></div>
+          <div class="pill">Wrong: <span class="value" id="wrongTxt">0</span></div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <div class="pill">Bonus hits: <span class="value" id="bonusTxt">0</span></div>
+          <div class="pill">Time left: <span class="value" id="timeLeftTxt">—</span></div>
+        </div>
+        <div class="small" style="margin-top:12px;">
+          SLS upload: include <b>index.html</b>, <b>styles.css</b>, <b>app.js</b>, and the mp3 files in the same folder.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid" aria-label="Ion cards"></div>
+
+    <div class="panel endPanel" id="endPanel">
+      <h1>Results</h1>
+      <div class="row">
+        <div style="color:var(--muted); font-weight:900;">Final score</div>
+        <div style="font-size:28px; font-weight:1000;" id="finalScore">0</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Ion (symbol)</th>
+            <th class="right">Wrong clicks</th>
+          </tr>
+        </thead>
+        <tbody id="missTable"></tbody>
+      </table>
+      <div class="small">Miss table shows which prompts caused wrong clicks (useful for targeted revision).</div>
+    </div>
+
+    <audio id="audio" preload="auto"></audio>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
